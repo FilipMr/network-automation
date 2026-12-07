@@ -1,0 +1,18 @@
+- name: Deploy VLANs and users on Arista switches
+  hosts: arista_switches
+  gather_facts: false
+  tasks:
+    - name: Create VLANs
+      arista.eos.eos_vlans:
+        config: "{{ vlans }}"
+        state: merged
+
+    - name: Create users
+      arista.eos.eos_user:
+        name: "{{ item.name }}"
+        privilege: "{{ item.privilege }}"
+        configured_password: "{{ vault_netops_password }}"
+        update_password: on_create
+        state: present
+      loop: "{{ users }}"
+      no_log: true

@@ -1,0 +1,6 @@
+vlans:
+  - { vlan_id: 10, name: BIURO }
+  - { vlan_id: 20, name: KSIEGOWOSC }
+  - { vlan_id: 30, name: GOSCIE }
+users:
+  - { name: netops, privilege: 15 }
