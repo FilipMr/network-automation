@@ -1,0 +1,6 @@
+- name: Configure loopbacks via RESTCONF
+  ansible.netcommon.restconf_config:
+    path: /data/Cisco-IOS-XE-native:native/interface
+    method: patch
+    format: json
+    content: "{{ lookup('ansible.builtin.template', 'loopbacks.json.j2') }}"

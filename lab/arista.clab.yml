@@ -1,0 +1,19 @@
+name: arista
+mgmt:
+  network: clab-mgmt
+  ipv4-subnet: 172.20.20.0/24
+topology:
+  kinds:
+    arista_ceos:
+      image: ceos:arm
+  nodes:
+    asw1: { kind: arista_ceos, mgmt-ipv4: 172.20.20.11 }
+    asw2: { kind: arista_ceos, mgmt-ipv4: 172.20.20.12 }
+    asw3: { kind: arista_ceos, mgmt-ipv4: 172.20.20.13 }
+    asw4: { kind: arista_ceos, mgmt-ipv4: 172.20.20.14 }
+    asw5: { kind: arista_ceos, mgmt-ipv4: 172.20.20.15 }
+  links:
+    - endpoints: ["asw1:eth1", "asw2:eth1"]
+    - endpoints: ["asw1:eth2", "asw3:eth1"]
+    - endpoints: ["asw1:eth3", "asw4:eth1"]
+    - endpoints: ["asw1:eth4", "asw5:eth1"]

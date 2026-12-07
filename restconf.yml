@@ -1,0 +1,8 @@
+- name: Configure routers via RESTCONF
+  hosts: cisco_routers
+  gather_facts: false
+  connection: ansible.netcommon.httpapi
+  vars:
+    ansible_network_os: ansible.netcommon.restconf
+  roles:
+    - restconf_config

@@ -1,0 +1,5 @@
+ansible_user: "{{ vault_restconf_user }}"
+ansible_password: "{{ vault_restconf_password }}"
+ansible_httpapi_use_ssl: true
+ansible_httpapi_validate_certs: false
+ansible_httpapi_port: 443

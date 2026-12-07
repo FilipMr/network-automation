@@ -1,0 +1,24 @@
+- name: Verify RESTCONF configuration
+  hosts: cisco_routers
+  gather_facts: false
+  connection: ansible.netcommon.httpapi
+  vars:
+    ansible_network_os: ansible.netcommon.restconf
+  tasks:
+    - name: Read each loopback from the device
+      ansible.netcommon.restconf_get:
+        path: "/data/Cisco-IOS-XE-native:native/interface/Loopback={{ item.id }}"
+        content: config
+        output: json
+      register: result
+      loop: "{{ loopbacks }}"
+
+    - name: Check that the expected IP is configured
+      ansible.builtin.assert:
+        that:
+          - item.response | string is search(item.item.ip)
+        success_msg: "Loopback{{ item.item.id }} OK"
+        fail_msg: "Loopback{{ item.item.id }} missing or wrong"
+      loop: "{{ result.results }}"
+      loop_control:
+        label: "Loopback{{ item.item.id }}"

@@ -1,0 +1,243 @@
+{
+  "name": "arista",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "clab",
+      "mgmt": {
+        "network": "clab-mgmt",
+        "bridge": "br-fd2f1f985b1d",
+        "ipv4-subnet": "172.20.20.0/24",
+        "ipv4-gw": "172.20.20.1",
+        "external-access": true,
+        "ipam": {
+          "provider": "containerlab"
+        }
+      }
+    }
+  },
+  "ssh-pub-keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPVfl1Q4r96LBYwBIpzEeWbf/cBap/s92KcGu/h4vbHn"],
+  "nodes": {
+    "asw1": {
+      "index": "0",
+      "shortname": "asw1",
+      "longname": "clab-arista-asw1",
+      "fqdn": "asw1.arista.io",
+      "group": "",
+      "labdir": "/home/server/network-automation/lab/clab-arista/asw1",
+      "kind": "arista_ceos",
+      "image": "ceos:arm",
+      "mgmt-net": "clab-mgmt",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.11",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "00:1c:73:49:7e:fa",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-fd2f1f985b1d",
+        "clab-node-group": "",
+        "clab-node-kind": "arista_ceos",
+        "clab-node-lab-dir": "/home/server/network-automation/lab/clab-arista/asw1",
+        "clab-node-longname": "clab-arista-asw1",
+        "clab-node-name": "asw1",
+        "clab-node-type": "",
+        "clab-owner": "server",
+        "clab-topo-file": "/home/server/network-automation/lab/arista.clab.yml",
+        "containerlab": "arista"
+      },
+      "port-bindings": [
+      ]
+    },
+    "asw2": {
+      "index": "1",
+      "shortname": "asw2",
+      "longname": "clab-arista-asw2",
+      "fqdn": "asw2.arista.io",
+      "group": "",
+      "labdir": "/home/server/network-automation/lab/clab-arista/asw2",
+      "kind": "arista_ceos",
+      "image": "ceos:arm",
+      "mgmt-net": "clab-mgmt",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.12",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "00:1c:73:fb:10:c4",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-fd2f1f985b1d",
+        "clab-node-group": "",
+        "clab-node-kind": "arista_ceos",
+        "clab-node-lab-dir": "/home/server/network-automation/lab/clab-arista/asw2",
+        "clab-node-longname": "clab-arista-asw2",
+        "clab-node-name": "asw2",
+        "clab-node-type": "",
+        "clab-owner": "server",
+        "clab-topo-file": "/home/server/network-automation/lab/arista.clab.yml",
+        "containerlab": "arista"
+      },
+      "port-bindings": [
+      ]
+    },
+    "asw3": {
+      "index": "2",
+      "shortname": "asw3",
+      "longname": "clab-arista-asw3",
+      "fqdn": "asw3.arista.io",
+      "group": "",
+      "labdir": "/home/server/network-automation/lab/clab-arista/asw3",
+      "kind": "arista_ceos",
+      "image": "ceos:arm",
+      "mgmt-net": "clab-mgmt",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.13",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "00:1c:73:c2:a9:6c",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-fd2f1f985b1d",
+        "clab-node-group": "",
+        "clab-node-kind": "arista_ceos",
+        "clab-node-lab-dir": "/home/server/network-automation/lab/clab-arista/asw3",
+        "clab-node-longname": "clab-arista-asw3",
+        "clab-node-name": "asw3",
+        "clab-node-type": "",
+        "clab-owner": "server",
+        "clab-topo-file": "/home/server/network-automation/lab/arista.clab.yml",
+        "containerlab": "arista"
+      },
+      "port-bindings": [
+      ]
+    },
+    "asw4": {
+      "index": "3",
+      "shortname": "asw4",
+      "longname": "clab-arista-asw4",
+      "fqdn": "asw4.arista.io",
+      "group": "",
+      "labdir": "/home/server/network-automation/lab/clab-arista/asw4",
+      "kind": "arista_ceos",
+      "image": "ceos:arm",
+      "mgmt-net": "clab-mgmt",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.14",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "00:1c:73:d7:b5:48",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-fd2f1f985b1d",
+        "clab-node-group": "",
+        "clab-node-kind": "arista_ceos",
+        "clab-node-lab-dir": "/home/server/network-automation/lab/clab-arista/asw4",
+        "clab-node-longname": "clab-arista-asw4",
+        "clab-node-name": "asw4",
+        "clab-node-type": "",
+        "clab-owner": "server",
+        "clab-topo-file": "/home/server/network-automation/lab/arista.clab.yml",
+        "containerlab": "arista"
+      },
+      "port-bindings": [
+      ]
+    },
+    "asw5": {
+      "index": "4",
+      "shortname": "asw5",
+      "longname": "clab-arista-asw5",
+      "fqdn": "asw5.arista.io",
+      "group": "",
+      "labdir": "/home/server/network-automation/lab/clab-arista/asw5",
+      "kind": "arista_ceos",
+      "image": "ceos:arm",
+      "mgmt-net": "clab-mgmt",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.15",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "00:1c:73:b2:b1:15",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-fd2f1f985b1d",
+        "clab-node-group": "",
+        "clab-node-kind": "arista_ceos",
+        "clab-node-lab-dir": "/home/server/network-automation/lab/clab-arista/asw5",
+        "clab-node-longname": "clab-arista-asw5",
+        "clab-node-name": "asw5",
+        "clab-node-type": "",
+        "clab-owner": "server",
+        "clab-topo-file": "/home/server/network-automation/lab/arista.clab.yml",
+        "containerlab": "arista"
+      },
+      "port-bindings": [
+      ]
+    }
+  },
+  "links": [
+    {
+      "endpoints": {
+        "a": {
+          "node": "asw1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:e7:4b:ea",
+          "peer": "z"
+        },
+        "z": {
+          "node": "asw2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:32:ea:89",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "asw1",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:97:16:3f",
+          "peer": "z"
+        },
+        "z": {
+          "node": "asw3",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:8d:91:25",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "asw1",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:a1:43:02",
+          "peer": "z"
+        },
+        "z": {
+          "node": "asw4",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:bb:10:c1",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "asw1",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:33:4c:86",
+          "peer": "z"
+        },
+        "z": {
+          "node": "asw5",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:de:54:e9",
+          "peer": "a"
+        }
+      }
+    }
+  ]
+}

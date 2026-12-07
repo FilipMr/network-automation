@@ -1,0 +1,20 @@
+{
+  "Cisco-IOS-XE-native:interface": {
+    "Loopback": [
+{% for lo in loopbacks %}
+      {
+        "name": {{ lo.id }},
+        "description": "{{ lo.description }}",
+        "ip": {
+          "address": {
+            "primary": {
+              "address": "{{ lo.ip }}",
+              "mask": "{{ lo.mask }}"
+            }
+          }
+        }
+      }{{ "," if not loop.last }}
+{% endfor %}
+    ]
+  }
+}

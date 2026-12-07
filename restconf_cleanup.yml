@@ -1,0 +1,12 @@
+- name: Remove test loopbacks via RESTCONF
+  hosts: cisco_routers
+  gather_facts: false
+  connection: ansible.netcommon.httpapi
+  vars:
+    ansible_network_os: ansible.netcommon.restconf
+  tasks:
+    - name: Delete each loopback
+      ansible.netcommon.restconf_config:
+        path: "/data/Cisco-IOS-XE-native:native/interface/Loopback={{ item.id }}"
+        method: delete
+      loop: "{{ loopbacks }}"

@@ -1,0 +1,11 @@
+- name: Collect facts from Arista switches
+  hosts: arista_switches
+  gather_facts: false
+  tasks:
+    - name: Gather basic device facts
+      arista.eos.eos_facts:
+        gather_subset: min
+
+    - name: Show what each switch reports
+      ansible.builtin.debug:
+        msg: "{{ ansible_net_hostname }} | {{ ansible_net_model }} | EOS {{ ansible_net_version }}"

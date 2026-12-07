@@ -1,0 +1,5 @@
+loopbacks:
+  - id: 4711
+    description: "Capgemini RESTCONF test"
+    ip: 10.47.11.1
+    mask: 255.255.255.255
