@@ -1,3 +1,4 @@
+#!/usr/bin/env ansible-playbook
 - name: Arista switches over CLI (SSH)
   hosts: arista_switches
   gather_facts: false

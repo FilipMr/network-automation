@@ -1,3 +1,4 @@
+#!/usr/bin/env ansible-playbook
 - name: Verify RESTCONF configuration
   hosts: cisco_routers
   gather_facts: false
