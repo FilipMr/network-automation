@@ -1,0 +1,4 @@
+- name: Create VLANs
+  arista.eos.eos_vlans:
+    config: "{{ vlans }}"
+    state: merged

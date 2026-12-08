@@ -1,0 +1,9 @@
+- name: Create users
+  arista.eos.eos_user:
+    name: "{{ item.name }}"
+    privilege: "{{ item.privilege }}"
+    configured_password: "{{ vault_netops_password }}"
+    update_password: on_create
+    state: present
+  loop: "{{ users }}"
+  no_log: true

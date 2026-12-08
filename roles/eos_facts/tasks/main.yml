@@ -1,0 +1,7 @@
+- name: Gather basic device facts
+  arista.eos.eos_facts:
+    gather_subset: min
+
+- name: Show what each switch reports
+  ansible.builtin.debug:
+    msg: "{{ ansible_facts['net_hostname'] }} | {{ ansible_facts['net_model'] }} | EOS {{ ansible_facts['net_version'] }}"

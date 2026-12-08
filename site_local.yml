@@ -1,3 +1,18 @@
-- import_playbook: arista_facts.yml
-- import_playbook: arista_backup.yml
-- import_playbook: arista_config.yml
+- name: Arista switches over CLI (SSH)
+  hosts: arista_switches
+  gather_facts: false
+  roles:
+    - { role: eos_facts,          tags: [facts] }
+    - { role: eos_backup,         tags: [backup] }
+    - { role: eos_netconf_enable, tags: [netconf] }
+    - { role: eos_vlans,          tags: [vlans] }
+    - { role: eos_users,          tags: [users] }
+
+- name: Arista switches over NETCONF (XML)
+  hosts: arista_switches
+  gather_facts: false
+  vars:
+    ansible_connection: ansible.netcommon.netconf
+    ansible_network_os: ansible.netcommon.default
+  roles:
+    - { role: eos_netconf_config, tags: [netconf] }

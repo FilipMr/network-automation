@@ -1,0 +1,25 @@
+- name: Configure loopbacks via NETCONF (XML)
+  ansible.netcommon.netconf_config:
+    content: "{{ lookup('ansible.builtin.template', 'loopbacks.xml.j2') }}"
+
+- name: Read each loopback back via NETCONF
+  ansible.netcommon.netconf_get:
+    source: running
+    display: xml
+    filter: >-
+      <interfaces xmlns="http://openconfig.net/yang/interfaces">
+        <interface><name>Loopback{{ item.id }}</name></interface>
+      </interfaces>
+  register: nc_result
+  loop: "{{ netconf_loopbacks }}"
+
+- name: Check that the expected IP is configured
+  ansible.builtin.assert:
+    quiet: true
+    that:
+      - item.stdout is search(item.item.ip)
+    success_msg: "Loopback{{ item.item.id }} OK ({{ item.item.ip }})"
+    fail_msg: "Loopback{{ item.item.id }} missing or wrong"
+  loop: "{{ nc_result.results }}"
+  loop_control:
+    label: "Loopback{{ item.item.id }}"

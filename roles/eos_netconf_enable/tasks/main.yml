@@ -1,0 +1,5 @@
+- name: Enable the NETCONF API over SSH (port 830)
+  arista.eos.eos_config:
+    parents: management api netconf
+    lines:
+      - transport ssh default

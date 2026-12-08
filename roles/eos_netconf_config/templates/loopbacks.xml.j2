@@ -1,0 +1,32 @@
+<config>
+  <interfaces xmlns="http://openconfig.net/yang/interfaces">
+{% for lo in netconf_loopbacks %}
+    <interface>
+      <name>Loopback{{ lo.id }}</name>
+      <config>
+        <name>Loopback{{ lo.id }}</name>
+        <type xmlns:ianaift="urn:ietf:params:xml:ns:yang:iana-if-type">ianaift:softwareLoopback</type>
+        <description>{{ lo.description }}</description>
+        <enabled>true</enabled>
+      </config>
+      <subinterfaces>
+        <subinterface>
+          <index>0</index>
+          <config><index>0</index></config>
+          <ipv4 xmlns="http://openconfig.net/yang/interfaces/ip">
+            <addresses>
+              <address>
+                <ip>{{ lo.ip }}</ip>
+                <config>
+                  <ip>{{ lo.ip }}</ip>
+                  <prefix-length>{{ lo.prefix }}</prefix-length>
+                </config>
+              </address>
+            </addresses>
+          </ipv4>
+        </subinterface>
+      </subinterfaces>
+    </interface>
+{% endfor %}
+  </interfaces>
+</config>

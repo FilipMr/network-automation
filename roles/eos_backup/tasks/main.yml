@@ -1,0 +1,6 @@
+- name: Save running config to a dated file
+  arista.eos.eos_config:
+    backup: true
+    backup_options:
+      dir_path: "{{ playbook_dir }}/backups"
+      filename: "{{ inventory_hostname }}_{{ now(fmt='%Y-%m-%d_%H%M') }}.cfg"

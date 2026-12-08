@@ -4,3 +4,8 @@ vlans:
   - { vlan_id: 30, name: GOSCIE }
 users:
   - { name: netops, privilege: 15 }
+netconf_loopbacks:
+  - id: 100
+    description: "Configured by Ansible NETCONF"
+    ip: "10.100.0.{{ ansible_host.split('.')[-1] }}"
+    prefix: 32
